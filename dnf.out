@@ -1,0 +1,7 @@
+ID     | Command line                                                                                              | Date and time    | Action(s)      | Altered
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+     1 |                                                                                                           | 2026-12-26 15:47 | Install        | 1848 EE
+     2 | remove -y --setopt=metadata_expire=-1 open-vm-tools spice-vdagent                                         | 2026-12-26 15:57 | Removed        |    2 >E
+     3 | autoremove -y --setopt=metadata_expire=-1                                                                 | 2026-12-26 15:59 | Removed        |    1 ><
+     4 | -y upgrade                                                                                                | 2026-12-26 17:31 | I, O, U        |  516 E<
+     5 | -y install nginx libcap-ng-utils libcap dnf-plugins-core acl parted e2fsprogs policycoreutils-python-util | 2026-12-26 17:39 | Install        |    5 EE

@@ -1,0 +1,107 @@
+  File: /data/mephi-2026
+  Size: 4096      	Blocks: 16         IO Block: 4096   directory
+Device: 8,4	Inode: 784899      Links: 2
+Access: (2770/drwxrws---)  Uid: (    0/    root)   Gid: ( 4445/developers)
+Context: unconfined_u:object_r:default_t:s0
+Access: 2026-12-26 17:56:14.687032895 +0300
+Modify: 2026-12-26 17:56:14.572036738 +0300
+Change: 2026-12-26 17:56:14.572036738 +0300
+ Birth: 2026-12-26 17:48:11.840380873 +0300
+  File: /data/mephi-2026/test-user1
+  Size: 9         	Blocks: 16         IO Block: 4096   regular file
+Device: 8,4	Inode: 784900      Links: 1
+Access: (0660/-rw-rw----)  Uid: ( 5501/   user1)   Gid: ( 4445/developers)
+Context: unconfined_u:object_r:default_t:s0
+Access: 2026-12-26 17:56:14.376043287 +0300
+Modify: 2026-12-26 17:56:14.361043788 +0300
+Change: 2026-12-26 17:56:14.361043788 +0300
+ Birth: 2026-12-26 17:56:14.314045359 +0300
+  File: /data/mephi-2026/test-user2
+  Size: 9         	Blocks: 16         IO Block: 4096   regular file
+Device: 8,4	Inode: 784901      Links: 1
+Access: (0660/-rw-rw----)  Uid: ( 5502/   user2)   Gid: ( 4445/developers)
+Context: unconfined_u:object_r:default_t:s0
+Access: 2026-12-26 17:56:14.503039043 +0300
+Modify: 2026-12-26 17:56:14.489039511 +0300
+Change: 2026-12-26 17:56:14.489039511 +0300
+ Birth: 2026-12-26 17:56:14.443041048 +0300
+  File: /data/mephi-2026/test-user3
+  Size: 9         	Blocks: 16         IO Block: 4096   regular file
+Device: 8,4	Inode: 784902      Links: 1
+Access: (0660/-rw-rw----)  Uid: ( 5503/   user3)   Gid: ( 4445/developers)
+Context: unconfined_u:object_r:default_t:s0
+Access: 2026-12-26 17:56:14.631034766 +0300
+Modify: 2026-12-26 17:56:14.617035234 +0300
+Change: 2026-12-26 17:56:14.617035234 +0300
+ Birth: 2026-12-26 17:56:14.572036738 +0300
+  File: /mephi-web
+  Size: 4096      	Blocks: 8          IO Block: 4096   directory
+Device: 8,17	Inode: 2           Links: 3
+Access: (0755/drwxr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+Context: system_u:object_r:httpd_sys_content_t:s0
+Access: 2026-12-26 17:48:13.046451661 +0300
+Modify: 2026-12-26 17:48:11.868382516 +0300
+Change: 2026-12-26 17:48:13.046451661 +0300
+ Birth: 2026-12-26 17:48:08.000000000 +0300
+  File: /mephi-web/index.html
+  Size: 27        	Blocks: 8          IO Block: 4096   regular file
+Device: 8,17	Inode: 13          Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Context: unconfined_u:object_r:httpd_sys_content_t:s0
+Access: 2026-12-26 17:48:11.868382516 +0300
+Modify: 2026-12-26 17:48:11.868382516 +0300
+Change: 2026-12-26 17:48:13.046451661 +0300
+ Birth: 2026-12-26 17:48:11.868382516 +0300
+  File: /sbin/tcpdump
+  Size: 1299064   	Blocks: 2552       IO Block: 4096   regular file
+Device: 8,4	Inode: 1707121     Links: 1
+Access: (0755/-rwxr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+Context: system_u:object_r:netutils_exec_t:s0
+Access: 2026-12-26 17:56:12.380109986 +0300
+Modify: 2025-07-30 13:29:48.000000000 +0300
+Change: 2026-12-26 17:48:11.855381753 +0300
+ Birth: 2026-12-26 17:48:08.175165748 +0300
+# file: /data/mephi-2026
+# owner: root
+# group: developers
+# flags: -s-
+user::rwx
+group::rwx
+group:curators:r-x
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:curators:r-x
+default:mask::rwx
+default:other::---
+
+# file: /data/mephi-2026/test-user1
+# owner: user1
+# group: developers
+user::rw-
+group::rwx	#effective:rw-
+group:curators:r-x	#effective:r--
+mask::rw-
+other::---
+
+# file: /data/mephi-2026/test-user2
+# owner: user2
+# group: developers
+user::rw-
+group::rwx	#effective:rw-
+group:curators:r-x	#effective:r--
+mask::rw-
+other::---
+
+# file: /data/mephi-2026/test-user3
+# owner: user3
+# group: developers
+user::rw-
+group::rwx	#effective:rw-
+group:curators:r-x	#effective:r--
+mask::rw-
+other::---
+
+    system_u:object_r:httpd_sys_content_t:s0 /mephi-web
+unconfined_u:object_r:httpd_sys_content_t:s0 /mephi-web/index.html

@@ -1,0 +1,214 @@
++ web=/mephi-web
++ p=/data/mephi-2026
++ [[ setup == setup ]]
++ disk=/dev/sdb
++ [[ /dev/sdb =~ ^/dev/(sd[b-z]|vd[b-z])$ ]]
++ [[ -b /dev/sdb ]]
+++ lsblk -ndo TYPE /dev/sdb
++ [[ disk == disk ]]
+++ lsblk -nr /dev/sdb
+++ wc -l
++ [[ 1 == 1 ]]
+++ wipefs -n /dev/sdb
++ [[ -z '' ]]
++ grep -q MEPHI_WEB /etc/fstab
++ lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT
++ read -rp 'Type FORMAT /dev/sdb to erase this empty virtual disk: ' reply
++ [[ FORMAT /dev/sdb == \F\O\R\M\A\T\ \/\d\e\v\/\s\d\b ]]
++ hostnamectl set-hostname mephi-2026.domain.local
+++ ip -4 route show default
+++ awk 'NR==1{print $5}'
++ nic=enp0s3
+++ nmcli -g GENERAL.CON-UUID device show enp0s3
++ uuid=eae7dfc6-14ee-3cb9-a23a-1d3d8eaf36cb
++ nmcli connection modify uuid eae7dfc6-14ee-3cb9-a23a-1d3d8eaf36cb ipv4.method auto connection.autoconnect yes
++ nmcli connection up uuid eae7dfc6-14ee-3cb9-a23a-1d3d8eaf36cb
++ ping -c 4 8.8.8.8
++ dnf -y upgrade
++ dnf -y install nginx libcap-ng-utils libcap dnf-plugins-core acl parted e2fsprogs policycoreutils-python-utils curl libpcap
+++ mktemp -d /tmp/mephi.XXXXXX
++ tmp=/tmp/mephi.6xrEw7
++ dnf download --destdir=/tmp/mephi.6xrEw7 tcpdump
++ rpm -Uvh --replacepkgs /tmp/mephi.6xrEw7/tcpdump-4.99.5-1.red80.i686.rpm /tmp/mephi.6xrEw7/tcpdump-4.99.5-1.red80.x86_64.rpm
++ web=/mephi-web
++ p=/data/mephi-2026
++ [[ setup == setup ]]
++ disk=/dev/sdb
++ [[ /dev/sdb =~ ^/dev/(sd[b-z]|vd[b-z])$ ]]
++ [[ -b /dev/sdb ]]
+++ lsblk -ndo TYPE /dev/sdb
++ [[ disk == disk ]]
+++ lsblk -nr /dev/sdb
+++ wc -l
++ [[ 1 == 1 ]]
+++ wipefs -n /dev/sdb
++ [[ -z '' ]]
++ grep -q MEPHI_WEB /etc/fstab
++ lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT
++ read -rp 'Type FORMAT /dev/sdb to erase this empty virtual disk: ' reply
++ [[ FORMAT /dev/sdb == \F\O\R\M\A\T\ \/\d\e\v\/\s\d\b ]]
++ hostnamectl set-hostname mephi-2026.domain.local
+++ ip -4 route show default
+++ awk 'NR==1{print $5}'
++ nic=enp0s3
+++ nmcli -g GENERAL.CON-UUID device show enp0s3
++ uuid=eae7dfc6-14ee-3cb9-a23a-1d3d8eaf36cb
++ nmcli connection modify uuid eae7dfc6-14ee-3cb9-a23a-1d3d8eaf36cb ipv4.method auto connection.autoconnect yes
++ nmcli connection up uuid eae7dfc6-14ee-3cb9-a23a-1d3d8eaf36cb
++ ping -c 4 8.8.8.8
++ dnf -y upgrade
++ dnf -y install nginx libcap-ng-utils libcap dnf-plugins-core acl parted e2fsprogs policycoreutils-python-utils curl libpcap
+++ mktemp -d /tmp/mephi.XXXXXX
++ tmp=/tmp/mephi.RsuIh4
++ dnf download --destdir=/tmp/mephi.RsuIh4 tcpdump.x86_64
++ rpm -Uvh --replacepkgs /tmp/mephi.RsuIh4/tcpdump-4.99.5-1.red80.x86_64.rpm
++ parted -s /dev/sdb mklabel gpt mkpart primary ext4 1MiB 100%
++ udevadm settle
++ mkfs.ext4 -L MEPHI_WEB /dev/sdb1
++ mkdir -p /mephi-web
++ echo 'LABEL=MEPHI_WEB /mephi-web ext4 defaults 0 2'
++ systemctl daemon-reload
++ mount /mephi-web
++ groupadd -g 4444 curators
++ groupadd developers
++ for i in 1 2 3
++ useradd -m -u 5501 -G developers user1
++ for i in 1 2 3
++ useradd -m -u 5502 -G developers user2
++ for i in 1 2 3
++ useradd -m -u 5503 -G developers user3
++ for i in 1 2
++ useradd -m -G curators curator1
++ for i in 1 2
++ useradd -m -G curators curator2
++ mkdir -p /data
++ mkdir /data/mephi-2026
++ chown root:developers /data/mephi-2026
++ chmod 2770 /data/mephi-2026
++ setfacl -m g:curators:r-x,d:u::rwx,d:g::rwx,d:g:curators:r-x,d:m::rwx,d:o::--- /data/mephi-2026
+++ command -v tcpdump
++ bin=/sbin/tcpdump
++ chmod u-s /sbin/tcpdump
++ setcap cap_net_raw,cap_net_admin=ep /sbin/tcpdump
+++ getenforce
++ [[ Enforcing != Disabled ]]
++ sed -i 's/^SELINUX=.*/SELINUX=enforcing/' /etc/selinux/config
++ setenforce 1
++ echo 'Hello from Student: 265211'
++ chmod 755 /mephi-web
++ chmod 644 /mephi-web/index.html
++ semanage fcontext -a -t httpd_sys_content_t '/mephi-web(/.*)?'
++ restorecon -Rv /mephi-web
++ cp -a /etc/nginx/nginx.conf /root/nginx.original
++ cat
++ mkdir -p /etc/systemd/system/nginx.service.d
++ printf '[Unit]\nRequiresMountsFor=/mephi-web\n'
++ systemctl daemon-reload
++ nginx -t
++ systemctl enable nginx
++ systemctl restart nginx
++ cp -a /etc/pam.d/login /root/login.original
++ sed -i '1i account required pam_succeed_if.so user notingroup curators' /etc/pam.d/login
++ sed -i '/^PASS_MAX_DAYS/d' /etc/login.defs
++ echo 'PASS_MAX_DAYS 90'
+++ awk -F: '$3>=1000 && $3<60000 && $7 !~ /(nologin|false)$/ {print $1}' /etc/passwd
++ for u in $(awk -F: '$3>=1000 && $3<60000 && $7 !~ /(nologin|false)$/ {print $1}' /etc/passwd)
++ chage -M 90 student
++ for u in $(awk -F: '$3>=1000 && $3<60000 && $7 !~ /(nologin|false)$/ {print $1}' /etc/passwd)
++ chage -M 90 user1
++ for u in $(awk -F: '$3>=1000 && $3<60000 && $7 !~ /(nologin|false)$/ {print $1}' /etc/passwd)
++ chage -M 90 user2
++ for u in $(awk -F: '$3>=1000 && $3<60000 && $7 !~ /(nologin|false)$/ {print $1}' /etc/passwd)
++ chage -M 90 user3
++ for u in $(awk -F: '$3>=1000 && $3<60000 && $7 !~ /(nologin|false)$/ {print $1}' /etc/passwd)
++ chage -M 90 curator1
++ for u in $(awk -F: '$3>=1000 && $3<60000 && $7 !~ /(nologin|false)$/ {print $1}' /etc/passwd)
++ chage -M 90 curator2
++ cat
++ grep pam_pwquality /etc/pam.d/system-auth
++ systemctl set-default multi-user.target
++ cat /proc/sys/kernel/random/boot_id
++ echo 'Set passwords and reboot'
++ web=/mephi-web
++ p=/data/mephi-2026
++ [[ collect == setup ]]
++ [[ collect == collect ]]
+++ cat /root/mephi-boot
+++ cat /proc/sys/kernel/random/boot_id
++ [[ b4c5d181-aa9a-4d47-96ba-a4200d7383b2 != 89a65f78-729d-4099-a08d-9cbc87a93069 ]]
++ cd /root/MEPHI
++ hostname
++ findmnt /mephi-web
++ systemctl is-enabled nginx
++ systemctl is-active nginx
++ getenforce
++ tee getenforce.out
++ grep -qx Enforcing getenforce.out
++ dnf history list --reverse
++ journalctl -b -u nginx --no-pager
+++ command -v tcpdump
++ bin=/sbin/tcpdump
++ getcap /sbin/tcpdump
++ tee getcap.out
++ pid=1222
++ sleep 1
++ runuser -u user1 -- timeout 8 /sbin/tcpdump -p -i lo -c 1 icmp
++ ping -c 2 127.0.0.1
++ wait 1222
++ for u in user1 user2 user3
++ f=/data/mephi-2026/test-user1
++ runuser -u user1 -- touch /data/mephi-2026/test-user1
++ for v in user1 user2 user3
++ runuser -u user1 -- sh -c 'echo ok >> "$1"' sh /data/mephi-2026/test-user1
++ for v in user1 user2 user3
++ runuser -u user2 -- sh -c 'echo ok >> "$1"' sh /data/mephi-2026/test-user1
++ for v in user1 user2 user3
++ runuser -u user3 -- sh -c 'echo ok >> "$1"' sh /data/mephi-2026/test-user1
++ for v in curator1 curator2
++ runuser -u curator1 -- cat /data/mephi-2026/test-user1
++ runuser -u curator1 -- test -w /data/mephi-2026/test-user1
++ for v in curator1 curator2
++ runuser -u curator2 -- cat /data/mephi-2026/test-user1
++ runuser -u curator2 -- test -w /data/mephi-2026/test-user1
++ runuser -u nobody -- test -r /data/mephi-2026/test-user1
++ for u in user1 user2 user3
++ f=/data/mephi-2026/test-user2
++ runuser -u user2 -- touch /data/mephi-2026/test-user2
++ for v in user1 user2 user3
++ runuser -u user1 -- sh -c 'echo ok >> "$1"' sh /data/mephi-2026/test-user2
++ for v in user1 user2 user3
++ runuser -u user2 -- sh -c 'echo ok >> "$1"' sh /data/mephi-2026/test-user2
++ for v in user1 user2 user3
++ runuser -u user3 -- sh -c 'echo ok >> "$1"' sh /data/mephi-2026/test-user2
++ for v in curator1 curator2
++ runuser -u curator1 -- cat /data/mephi-2026/test-user2
++ runuser -u curator1 -- test -w /data/mephi-2026/test-user2
++ for v in curator1 curator2
++ runuser -u curator2 -- cat /data/mephi-2026/test-user2
++ runuser -u curator2 -- test -w /data/mephi-2026/test-user2
++ runuser -u nobody -- test -r /data/mephi-2026/test-user2
++ for u in user1 user2 user3
++ f=/data/mephi-2026/test-user3
++ runuser -u user3 -- touch /data/mephi-2026/test-user3
++ for v in user1 user2 user3
++ runuser -u user1 -- sh -c 'echo ok >> "$1"' sh /data/mephi-2026/test-user3
++ for v in user1 user2 user3
++ runuser -u user2 -- sh -c 'echo ok >> "$1"' sh /data/mephi-2026/test-user3
++ for v in user1 user2 user3
++ runuser -u user3 -- sh -c 'echo ok >> "$1"' sh /data/mephi-2026/test-user3
++ for v in curator1 curator2
++ runuser -u curator1 -- cat /data/mephi-2026/test-user3
++ runuser -u curator1 -- test -w /data/mephi-2026/test-user3
++ for v in curator1 curator2
++ runuser -u curator2 -- cat /data/mephi-2026/test-user3
++ runuser -u curator2 -- test -w /data/mephi-2026/test-user3
++ runuser -u nobody -- test -r /data/mephi-2026/test-user3
++ stat /data/mephi-2026 /data/mephi-2026/test-user1 /data/mephi-2026/test-user2 /data/mephi-2026/test-user3 /mephi-web /mephi-web/index.html /sbin/tcpdump
++ getfacl -p /data/mephi-2026 /data/mephi-2026/test-user1 /data/mephi-2026/test-user2 /data/mephi-2026/test-user3
++ ls -Zd /mephi-web /mephi-web/index.html
++ cp /etc/fstab /etc/passwd /etc/group /etc/security/pwquality.conf /etc/nginx/nginx.conf /etc/pam.d/login /mephi-web/index.html .
++ awk -F: 'BEGIN{OFS=":"} $2 !~ /^(!*|[*])$/ {$2="REDACTED"} {print}' /etc/shadow
++ curl -fsS http://localhost/
++ tee curl.out
++ grep -Fxq 'Hello from Student: 265211' curl.out
++ set +x
